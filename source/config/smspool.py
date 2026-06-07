@@ -1,0 +1,29 @@
+﻿# -*- coding: utf-8 -*-
+"""SMSPool 接码配置。"""
+
+# SMSPool API key
+SMSPOOL_API_KEY = "<REDACTED_API_KEY>"
+
+# OpenAI / ChatGPT 对应服务
+SMSPOOL_SERVICE_ID = "671"
+SMSPOOL_SERVICE_NAME = "OpenAI / ChatGPT"
+
+# 国家
+SMSPOOL_COUNTRY = "1"
+SMSPOOL_COUNTRY_NAME = "United States"
+
+# 可选筛选
+SMSPOOL_POOL = ""
+SMSPOOL_MAX_PRICE = "0.1"
+SMSPOOL_PRICING_OPTION = ""
+SMSPOOL_AREACODE = ""
+SMSPOOL_EXCLUDE = ""
+
+# 一个号码最多成功复用次数
+SMSPOOL_MAX_SUCCESS_PER_NUMBER = 3
+
+# 轮询与重试
+SMSPOOL_OTP_TIMEOUT = 180
+SMSPOOL_MAX_ATTEMPTS = 3
+
+

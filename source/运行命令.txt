@@ -1,0 +1,13 @@
+﻿
+//单次
+py main.py
+
+//批量
+py main.py -n 5 --workers 2 --continue-on-fail
+
+ //检查代理API是否切换成功，成功会返回socks5h://<REDACTED_PROXY_CREDENTIALS>@<REDACTED_HOST>
+py -c "from config.proxy import fetch_api_proxy; print(fetch_api_proxy())"
+
+//查询代理API当前地区的IP
+py -c "from config.proxy import fetch_api_proxy; from curl_cffi.requests import Session; proxy=fetch_api_proxy(); print('代理:', proxy); s=Session(proxies={'all':proxy}, verify=False); r=s.get('https://httpbin.org/ip', timeout=15); print('IP:', r.json())"
+

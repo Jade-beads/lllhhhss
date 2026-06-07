@@ -1,0 +1,1598 @@
+﻿<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>注册控制台</title>
+  <style>
+    :root {
+      --bg-1: #0a1220;
+      --bg-2: #0d1728;
+      --bg-3: #0f1b31;
+      --text: #edf4ff;
+      --muted: #9cb0cf;
+      --line: rgba(255, 255, 255, 0.10);
+      --line-strong: rgba(138, 174, 235, 0.20);
+      --card: rgba(15, 27, 49, 0.62);
+      --card-strong: rgba(20, 35, 61, 0.82);
+      --card-hover: rgba(24, 40, 69, 0.9);
+      --surface: rgba(18, 33, 56, 0.72);
+      --surface-strong: rgba(23, 40, 67, 0.92);
+      --accent: #4da3ff;
+      --accent-strong: #2f86ea;
+      --accent-soft: rgba(77, 163, 255, 0.18);
+      --shadow: 0 20px 54px rgba(0, 0, 0, 0.34);
+      --shadow-hover: 0 26px 64px rgba(0, 0, 0, 0.42);
+      --radius-xl: 28px;
+      --radius-lg: 22px;
+      --radius-md: 16px;
+      --radius-sm: 12px;
+      --blur: 22px;
+      --transition: 180ms cubic-bezier(.2,0,0,1);
+    }
+
+    * { box-sizing: border-box; }
+
+    html {
+      min-height: 100%;
+      background:
+        radial-gradient(circle at top left, rgba(74, 149, 255, 0.22), transparent 28%),
+        radial-gradient(circle at 85% 8%, rgba(109, 170, 255, 0.16), transparent 24%),
+        linear-gradient(180deg, var(--bg-1) 0%, var(--bg-2) 48%, var(--bg-3) 100%);
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      color: var(--text);
+      font-family: "Segoe UI Variable", "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+      background:
+        radial-gradient(circle at top left, rgba(74, 149, 255, 0.22), transparent 28%),
+        radial-gradient(circle at 85% 8%, rgba(109, 170, 255, 0.16), transparent 24%),
+        linear-gradient(180deg, var(--bg-1) 0%, var(--bg-2) 48%, var(--bg-3) 100%);
+      letter-spacing: .01em;
+    }
+
+    .wrap {
+      max-width: 1720px;
+      margin: 0 auto;
+      padding: 30px 24px 36px;
+    }
+
+    h1, h2, h3 { margin: 0; }
+
+    .muted {
+      color: var(--muted);
+    }
+
+    .hero {
+      margin-bottom: 22px;
+      padding: 28px 30px;
+      border-radius: var(--radius-xl);
+      background: linear-gradient(135deg, rgba(28,44,73,.84), rgba(14,24,42,.72));
+      border: 1px solid var(--line);
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(var(--blur)) saturate(135%);
+      -webkit-backdrop-filter: blur(var(--blur)) saturate(135%);
+    }
+
+    .hero h1 {
+      font-size: 30px;
+      font-weight: 700;
+      letter-spacing: -.02em;
+    }
+
+    .hero .muted {
+      margin-top: 8px;
+      font-size: 14px;
+      max-width: 780px;
+      line-height: 1.55;
+    }
+
+    .layout {
+      display: grid;
+      grid-template-columns: 250px 1fr;
+      gap: 18px;
+      align-items: start;
+    }
+
+    .sidebar,
+    .panel,
+    .card {
+      position: relative;
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--line);
+      background: linear-gradient(180deg, rgba(20,35,61,.82), rgba(15,27,49,.7));
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(var(--blur)) saturate(140%);
+      -webkit-backdrop-filter: blur(var(--blur)) saturate(140%);
+      overflow: hidden;
+    }
+
+    .sidebar::before,
+    .panel::before,
+    .card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      pointer-events: none;
+      background: linear-gradient(180deg, rgba(255,255,255,.10), rgba(255,255,255,0));
+      opacity: .9;
+    }
+
+    .sidebar {
+      padding: 16px;
+      position: sticky;
+      top: 24px;
+    }
+
+    .nav-title {
+      padding: 8px 10px 10px;
+      color: #91a7c8;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: .12em;
+    }
+
+    .nav-btn {
+      width: 100%;
+      text-align: left;
+      min-height: 44px;
+      margin-bottom: 8px;
+      padding: 0 14px;
+      border: 1px solid transparent;
+      border-radius: 14px;
+      background: rgba(255,255,255,.04);
+      color: #d7e6ff;
+      font-weight: 600;
+      box-shadow: inset 0 1px 0 rgba(255,255,255,.08);
+      cursor: pointer;
+      transition: background var(--transition), box-shadow var(--transition), transform var(--transition), border-color var(--transition), color var(--transition);
+    }
+
+    .nav-btn:hover {
+      background: rgba(255,255,255,.10);
+      border-color: rgba(110, 153, 220, 0.22);
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.24), inset 0 1px 0 rgba(255,255,255,.12);
+      transform: translateY(-1px);
+    }
+
+    .nav-btn.active {
+      color: #fff;
+      background: linear-gradient(180deg, #1683df 0%, #0f6cbd 100%);
+      border-color: rgba(15, 108, 189, 0.28);
+      box-shadow: 0 14px 30px rgba(15, 108, 189, 0.28), inset 0 1px 0 rgba(255,255,255,.24);
+    }
+
+    .panel {
+      padding: 18px;
+      display: none;
+    }
+
+    .panel.active {
+      display: block;
+    }
+
+    .stats {
+      display: grid;
+      gap: 12px;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+    }
+
+    .stat {
+      padding: 14px 16px;
+      border: 1px solid rgba(255,255,255,.12);
+      border-radius: 18px;
+      background: linear-gradient(180deg, rgba(29,46,76,.84), rgba(17,30,52,.7));
+      box-shadow: inset 0 1px 0 rgba(255,255,255,.08);
+      transition: transform var(--transition), box-shadow var(--transition), background var(--transition);
+    }
+
+    .stat:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-hover), inset 0 1px 0 rgba(255,255,255,.12);
+      background: linear-gradient(180deg, rgba(34,54,88,.92), rgba(20,35,61,.78));
+    }
+
+    .stat .label {
+      color: #9cb0cf;
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    .stat .value {
+      margin-top: 8px;
+      font-size: 26px;
+      font-weight: 700;
+      color: #f2f7ff;
+      letter-spacing: -.02em;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+    }
+
+    .card {
+      padding: 18px;
+      transition: transform var(--transition), box-shadow var(--transition), background var(--transition);
+    }
+
+    .card:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-hover);
+      background: linear-gradient(180deg, rgba(24,40,69,.9), rgba(17,30,52,.78));
+    }
+
+    .toolbar, .controls, .tabs, .pager, .export-bar, .filters {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .toolbar {
+      justify-content: space-between;
+      margin-bottom: 12px;
+    }
+
+    .section-title {
+      margin-bottom: 14px;
+      color: #edf4ff;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+
+    .full { grid-column: 1 / -1; }
+
+    label {
+      display: block;
+      margin-bottom: 7px;
+      color: #c8d9f5;
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    input, textarea, select {
+      width: 100%;
+      min-height: 40px;
+      padding: 9px 12px;
+      border-radius: 14px;
+      border: 1px solid rgba(143, 170, 214, 0.18);
+      outline: none;
+      background: linear-gradient(180deg, rgba(12,23,42,.88), rgba(17,30,52,.8));
+      color: var(--text);
+      box-shadow: inset 0 1px 0 rgba(255,255,255,.06);
+      transition: border-color var(--transition), box-shadow var(--transition), background var(--transition);
+    }
+
+    input::placeholder,
+    textarea::placeholder {
+      color: #7f96b9;
+    }
+
+    input:focus,
+    textarea:focus,
+    select:focus {
+      border-color: rgba(77, 163, 255, 0.56);
+      box-shadow: 0 0 0 3px rgba(77, 163, 255, 0.16), inset 0 1px 0 rgba(255,255,255,.08);
+      background: linear-gradient(180deg, rgba(15,27,49,.94), rgba(21,37,63,.88));
+    }
+
+    textarea {
+      min-height: 96px;
+      resize: vertical;
+      line-height: 1.5;
+    }
+
+    button {
+      min-height: 40px;
+      padding: 0 16px;
+      border: 1px solid rgba(15, 108, 189, 0.16);
+      border-radius: 14px;
+      background: linear-gradient(180deg, #1683df 0%, #0f6cbd 100%);
+      color: #fff;
+      font-weight: 600;
+      letter-spacing: .01em;
+      box-shadow: 0 12px 26px rgba(15, 108, 189, 0.2), inset 0 1px 0 rgba(255,255,255,.22);
+      cursor: pointer;
+      transition: transform var(--transition), box-shadow var(--transition), filter var(--transition), background var(--transition), border-color var(--transition);
+    }
+
+    button:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 16px 30px rgba(15, 108, 189, 0.24), inset 0 1px 0 rgba(255,255,255,.3);
+      filter: saturate(1.06) brightness(1.01);
+    }
+
+    button:active {
+      transform: translateY(0);
+      box-shadow: 0 8px 18px rgba(15, 108, 189, 0.18), inset 0 1px 0 rgba(255,255,255,.18);
+    }
+
+    button.secondary,
+    button.ghost,
+    button.tab,
+    .copy-btn {
+      color: #d8e7ff;
+      background: linear-gradient(180deg, rgba(255,255,255,.08), rgba(255,255,255,.04));
+      border: 1px solid rgba(143, 170, 214, 0.18);
+      box-shadow: 0 10px 22px rgba(0, 0, 0, 0.16), inset 0 1px 0 rgba(255,255,255,.08);
+    }
+
+    button.secondary:hover,
+    button.ghost:hover,
+    button.tab:hover,
+    .copy-btn:hover {
+      background: linear-gradient(180deg, rgba(255,255,255,.12), rgba(255,255,255,.06));
+      box-shadow: 0 14px 28px rgba(0, 0, 0, 0.22), inset 0 1px 0 rgba(255,255,255,.12);
+    }
+
+    button.tab.active {
+      color: #fff;
+      background: linear-gradient(180deg, #1683df 0%, #0f6cbd 100%);
+      border-color: rgba(15,108,189,.2);
+      box-shadow: 0 14px 30px rgba(15, 108, 189, 0.26), inset 0 1px 0 rgba(255,255,255,.2);
+    }
+
+    button:disabled {
+      opacity: .55;
+      cursor: not-allowed;
+      transform: none;
+      box-shadow: none;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: separate;
+      border-spacing: 0;
+      font-size: 13px;
+    }
+
+    th, td {
+      text-align: left;
+      padding: 11px 10px;
+      border-bottom: 1px solid rgba(138, 162, 198, 0.12);
+      vertical-align: top;
+    }
+
+    th {
+      color: #9cb0cf;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: .01em;
+    }
+
+    tr:hover td {
+      background: rgba(255,255,255,.05);
+    }
+
+    .pill {
+      display: inline-block;
+      padding: 4px 9px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      border: 1px solid rgba(255,255,255,.52);
+      box-shadow: inset 0 1px 0 rgba(255,255,255,.48);
+    }
+
+    .pending { background: rgba(95, 108, 132, .14); color: #43536c; }
+    .running { background: rgba(15, 108, 189, .15); color: #0f5f9f; }
+    .success { background: rgba(16, 124, 16, .14); color: #176c2d; }
+    .failed { background: rgba(196, 43, 28, .13); color: #9b2c1f; }
+
+    .mono {
+      font-family: "Cascadia Mono", "Consolas", ui-monospace, monospace;
+      font-size: 12px;
+    }
+
+    .table-wrap {
+      overflow: auto;
+      max-height: 60vh;
+      border-radius: 16px;
+      background: rgba(255,255,255,.03);
+      border: 1px solid rgba(255,255,255,.10);
+    }
+
+    .copy-btn {
+      min-height: 30px;
+      padding: 0 10px;
+      font-size: 12px;
+      border-radius: 12px;
+    }
+
+    .inline-actions {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .error-text {
+      color: #9b2c1f;
+      font-size: 12px;
+      margin-top: 4px;
+    }
+
+    pre {
+      margin: 0;
+      white-space: pre-wrap;
+      word-break: break-word;
+      min-height: 320px;
+      max-height: 65vh;
+      overflow: auto;
+      background: linear-gradient(180deg, rgba(10,20,38,.88), rgba(15,27,49,.8));
+      border: 1px solid rgba(255,255,255,.10);
+      border-radius: 18px;
+      padding: 16px;
+      color: #dce9ff;
+      box-shadow: inset 0 1px 0 rgba(255,255,255,.06);
+    }
+
+    #toast {
+      position: fixed;
+      right: 20px;
+      bottom: 20px;
+      z-index: 1000;
+      max-width: 420px;
+      padding: 12px 14px;
+      border-radius: 16px;
+      background: linear-gradient(180deg, rgba(18,31,55,.92), rgba(13,24,43,.86));
+      color: #edf4ff;
+      border: 1px solid rgba(255,255,255,.12);
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.32);
+      backdrop-filter: blur(20px) saturate(145%);
+      -webkit-backdrop-filter: blur(20px) saturate(145%);
+      opacity: 0;
+      transform: translateY(8px);
+      pointer-events: none;
+      transition: opacity var(--transition), transform var(--transition);
+    }
+
+    #toast.show { opacity: 1; transform: translateY(0); }
+    #toast.error { border-color: rgba(196,43,28,.24); background: linear-gradient(180deg, rgba(60,19,19,.94), rgba(46,15,15,.9)); color: #ffd9d5; }
+    #toast.success { border-color: rgba(16,124,16,.22); background: linear-gradient(180deg, rgba(18,60,31,.94), rgba(14,46,24,.9)); color: #d8ffe4; }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      background: rgba(3, 8, 18, 0.64);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      z-index: 1100;
+    }
+
+    .modal-backdrop.show {
+      display: flex;
+    }
+
+    .modal-card {
+      width: min(840px, 100%);
+      max-height: min(86vh, 920px);
+      overflow: auto;
+      border-radius: 24px;
+      border: 1px solid rgba(255,255,255,.12);
+      background: linear-gradient(180deg, rgba(20,35,61,.96), rgba(12,22,39,.94));
+      box-shadow: 0 30px 80px rgba(0,0,0,.45);
+      padding: 22px;
+    }
+
+    .modal-title {
+      font-size: 22px;
+      font-weight: 700;
+      color: #f2f7ff;
+      margin-bottom: 8px;
+    }
+
+    .modal-desc {
+      color: #a9b9d3;
+      line-height: 1.6;
+      margin-bottom: 16px;
+    }
+
+    .modal-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .modal-item {
+      padding: 12px 14px;
+      border-radius: 16px;
+      background: rgba(255,255,255,.04);
+      border: 1px solid rgba(255,255,255,.08);
+    }
+
+    .modal-item .k {
+      color: #9cb0cf;
+      font-size: 12px;
+      margin-bottom: 6px;
+    }
+
+    .modal-item .v {
+      color: #edf4ff;
+      font-size: 14px;
+      word-break: break-word;
+      line-height: 1.5;
+    }
+
+    .modal-alert {
+      margin-top: 8px;
+      padding: 12px 14px;
+      border-radius: 16px;
+      border: 1px solid rgba(255,255,255,.08);
+      background: rgba(255,255,255,.04);
+      color: #edf4ff;
+      line-height: 1.6;
+    }
+
+    .modal-alert.error {
+      border-color: rgba(196,43,28,.26);
+      background: rgba(96, 22, 22, .28);
+      color: #ffd9d5;
+    }
+
+    .modal-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 10px;
+      margin-top: 18px;
+    }
+
+    @media (max-width: 1480px) {
+      .stats { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    }
+
+    @media (max-width: 1380px) {
+      .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .grid-2, .form-grid { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 1100px) {
+      .wrap { padding: 20px 14px 28px; }
+      .layout { grid-template-columns: 1fr; }
+      .sidebar { position: static; }
+      .hero { padding: 24px 22px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="hero">
+      <h1>注册控制台</h1>
+      <div class="muted">把任务、账号、设置分开看，减少一屏信息堆叠。</div>
+    </div>
+
+    <div class="layout">
+      <aside class="sidebar">
+        <div class="nav-title">导航</div>
+        <button class="nav-btn active" data-panel="dashboardPanel">总览与任务</button>
+        <button class="nav-btn" data-panel="accountsPanel">账号与导出</button>
+        <button class="nav-btn" data-panel="emailPoolPanel">待注册邮箱池</button>
+        <button class="nav-btn" data-panel="smsPoolPanel">168号码池</button>
+        <button class="nav-btn" data-panel="settingsPanel">设置</button>
+        <button class="nav-btn" data-panel="consolePanel">日志与结果</button>
+      </aside>
+
+      <main>
+        <section class="panel active" id="dashboardPanel">
+          <div class="stats" id="stats"></div>
+          <div class="grid-2" style="margin-top:16px;">
+            <section class="card">
+              <div class="section-title"><strong>任务控制</strong></div>
+              <div class="form-grid">
+                <div>
+                  <label for="jobCount">单次注册多少个</label>
+                  <input id="jobCount" type="number" min="1" max="100" value="1">
+                </div>
+                <div>
+                  <label for="workerCount">多线程数</label>
+                  <input id="workerCount" type="number" min="1" max="32" value="1">
+                </div>
+                <div class="full">
+                  <label><input id="debugMode" type="checkbox" style="width:auto; min-height:auto; margin-right:8px;"> Debug 模式（完整显示日志信息）</label>
+                </div>
+              </div>
+              <div class="controls" style="margin-top:12px;">
+                <button id="createJobsBtn">开始注册</button>
+                <button class="secondary" id="refreshBtn">刷新</button>
+                <button class="ghost" id="copyLogBtn">复制当前日志</button>
+                <button class="ghost" id="exportLogBtn">导出当前日志</button>
+                <button class="ghost" id="scrollLogBtn">滚到底部</button>
+              </div>
+            </section>
+
+            <section class="card">
+              <div class="toolbar">
+                <strong>任务列表</strong>
+                <div class="filters">
+                  <select id="jobStatusFilter" style="max-width:160px;">
+                    <option value="all">全部状态</option>
+                    <option value="pending">等待中</option>
+                    <option value="running">运行中</option>
+                    <option value="success">成功</option>
+                    <option value="failed">失败</option>
+                  </select>
+                  <span class="muted">点击一行查看日志</span>
+                </div>
+              </div>
+              <div class="table-wrap">
+                <table>
+                  <thead>
+                    <tr><th>ID</th><th>邮箱</th><th>状态</th><th>账号ID</th><th>失败原因</th><th>创建时间</th><th>完成时间</th></tr>
+                  </thead>
+                  <tbody id="jobsBody"></tbody>
+                </table>
+              </div>
+            </section>
+          </div>
+        </section>
+
+        <section class="panel" id="accountsPanel">
+          <section class="card">
+            <div class="toolbar">
+              <strong>最终输出账号</strong>
+              <div class="tabs">
+                <button class="tab active" data-bucket="rt_at">有 RT + AT</button>
+                <button class="tab" data-bucket="no_rt">没 RT</button>
+              </div>
+            </div>
+            <div class="export-bar" style="margin-bottom:12px;">
+              <select id="exportType" style="max-width:180px;">
+                <option value="custom">自定义拼接</option>
+                <option value="sub2">sub2</option>
+                <option value="cpa">CPA</option>
+              </select>
+              <input id="accountSearch" type="text" placeholder="搜索邮箱 / 账号ID / plan / token" style="max-width:340px;">
+              <button id="exportBtn">导出当前分类</button>
+            </div>
+            <div id="customTemplateWrap" style="margin-bottom:12px;">
+              <label for="customTemplate">自定义导出模板</label>
+              <textarea id="customTemplate">{{email}}----{{access_token}}----{{refresh_token}}----{{id_token}}----{{account_id}}</textarea>
+              <div class="muted">可用变量：{{email}} {{access_token}} {{refresh_token}} {{id_token}} {{account_id}} {{user_id}} {{plan_type}} {{expires_at}} {{proxy_used}} {{original_email_line}}</div>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr><th>Email</th><th>AT</th><th>RT</th><th>Plan</th><th>账号ID</th><th>更新时间</th><th>操作</th></tr>
+                </thead>
+                <tbody id="accountsBody"></tbody>
+              </table>
+            </div>
+            <div class="pager" style="margin-top:12px; justify-content:space-between;">
+              <div class="muted" id="pageInfo"></div>
+              <div class="pager">
+                <button class="secondary" id="prevPageBtn">上一页</button>
+                <button class="secondary" id="nextPageBtn">下一页</button>
+              </div>
+            </div>
+          </section>
+        </section>
+
+        <section class="panel" id="settingsPanel">
+          <section class="card">
+            <div class="section-title"><strong>设置</strong></div>
+            <div class="form-grid">
+              <div>
+                <label for="proxyRegistrationHttp">注册 HTTP 代理</label>
+                <input id="proxyRegistrationHttp" type="text" placeholder="BrowserSession 主注册流程使用">
+              </div>
+              <div>
+                <label for="proxyEmailLogin">邮箱登录代理</label>
+                <input id="proxyEmailLogin" type="text" placeholder="Outlook / mail.chatai.codes 使用">
+              </div>
+              <div class="full">
+                <label><input id="emailApiUseProxy" type="checkbox" style="width:auto; min-height:auto; margin-right:8px;"> API 邮箱拉码时使用邮箱登录代理</label>
+              </div>
+            <div class="full">
+              <label for="proxyOauthBrowser">OAuth 浏览器代理</label>
+              <input id="proxyOauthBrowser" type="text" placeholder="OAuthBrowser / Codex 浏览器自动化使用">
+            </div>
+            <div class="full">
+              <label for="proxyStaticPool">静态代理池（每行一条）</label>
+              <textarea id="proxyStaticPool" placeholder="socks5h://<REDACTED_PROXY_CREDENTIALS>@<REDACTED_HOST>"></textarea>
+            </div>
+            <div class="full">
+              <label><input id="proxyDynamicEnabled" type="checkbox" style="width:auto; min-height:auto; margin-right:8px;"> 启用动态获取代理</label>
+            </div>
+            <div class="full">
+              <label for="proxyDynamicApiUrl">动态代理 API URL</label>
+              <input id="proxyDynamicApiUrl" type="text" placeholder="例如 https://api.bestproxy.com/...">
+            </div>
+            <div>
+              <label for="proxyDynamicProtocol">动态代理协议</label>
+              <select id="proxyDynamicProtocol">
+                <option value="socks5h">socks5h</option>
+                <option value="socks5">socks5</option>
+                <option value="http">http</option>
+                <option value="https">https</option>
+              </select>
+            </div>
+            <div>
+              <label for="proxyDynamicRetryMax">动态代理重试次数</label>
+              <input id="proxyDynamicRetryMax" type="number" min="1" max="20" placeholder="如 5">
+            </div>
+            <div class="full">
+              <label for="lastWorkingProxy">最近一次测试通过的代理</label>
+              <input id="lastWorkingProxy" type="text" placeholder="尚未测试" readonly>
+            </div>
+            </div>
+            <div class="controls" style="margin-top:12px;">
+              <button id="saveSettingsBtn">保存设置</button>
+              <button class="secondary" id="testStaticProxyBtn">测试静态代理池</button>
+              <button class="secondary" id="testDynamicProxyBtn">测试动态代理</button>
+              <button class="secondary" id="testSettingsBtn">显示统一配置摘要</button>
+              <span class="muted" id="settingsHint">这里显示代理配置和当前设置文件状态。</span>
+            </div>
+          </section>
+        </section>
+
+        <section class="panel" id="emailPoolPanel">
+          <section class="card">
+            <div class="toolbar">
+              <strong>待注册邮箱池</strong>
+              <div class="filters">
+                <button class="secondary" id="refreshEmailPoolBtn">刷新邮箱池</button>
+              </div>
+            </div>
+            <div class="form-grid">
+              <div>
+                <label for="emailPoolProvider">待注册邮箱提供商</label>
+                <select id="emailPoolProvider">
+                  <option value="outlook">Outlook 账号池</option>
+                  <option value="email_api_pool">邮箱池 API</option>
+                </select>
+              </div>
+              <div class="full">
+                <label for="emailPoolImport">粘贴导入</label>
+                <textarea id="emailPoolImport"></textarea>
+                <div class="muted" id="emailPoolFormatHint">导入格式会跟随上方“待注册邮箱提供商”切换。</div>
+              </div>
+            </div>
+            <div class="controls" style="margin-top:12px; margin-bottom:12px;">
+              <button id="importEmailPoolBtn">导入到邮箱池</button>
+              <span class="muted" id="emailPoolHint">未加载邮箱池</span>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr><th>Email</th><th>状态/提供商</th><th>详情</th><th>操作</th></tr>
+                </thead>
+                <tbody id="emailPoolBody"></tbody>
+              </table>
+            </div>
+          </section>
+        </section>
+
+        <section class="panel" id="smsPoolPanel">
+          <section class="card">
+            <div class="toolbar">
+              <strong>168smsapi 号码池</strong>
+              <div class="filters">
+                <button class="secondary" id="refreshSmsPoolBtn">刷新号码池</button>
+              </div>
+            </div>
+            <div class="form-grid">
+              <div id="smsProviderField">
+                <label for="smsProvider">接码商</label>
+                <select id="smsProvider">
+                  <option value="smspool">SMSPool</option>
+                  <option value="168smsapi">168smsapi</option>
+                </select>
+              </div>
+              <div id="smspoolApiKeyField">
+                <label for="smspoolApiKey">SMSPool API Key</label>
+                <input id="smspoolApiKey" type="text" placeholder="输入 SMSPool API Key">
+              </div>
+              <div id="smspoolServiceIdField">
+                <label for="smspoolServiceId">SMS 服务 ID</label>
+                <input id="smspoolServiceId" type="text" placeholder="如 671">
+              </div>
+              <div id="smspoolCountryField">
+                <label for="smspoolCountry">国家代码</label>
+                <input id="smspoolCountry" type="text" placeholder="如 1">
+              </div>
+              <div class="full">
+                <label for="smsPoolImport">粘贴导入</label>
+                <textarea id="smsPoolImport" placeholder="168smsapi: 过期时间|手机号|API地址"></textarea>
+                <div class="muted" id="smsPoolFormatHint">当前格式：过期时间|手机号|API地址；将写入 168smsapi号码池.txt</div>
+              </div>
+            </div>
+            <div class="controls" style="margin-top:12px; margin-bottom:12px;">
+              <button id="importSmsPoolBtn">导入到号码池</button>
+              <span class="muted" id="smsPoolHint">未加载号码池</span>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr><th>过期时间</th><th>手机号</th><th>成功次数</th><th>状态</th><th>API</th><th>操作</th></tr>
+                </thead>
+                <tbody id="smsPoolBody"></tbody>
+              </table>
+            </div>
+          </section>
+        </section>
+
+        <section class="panel" id="consolePanel">
+          <section class="card">
+            <div class="toolbar">
+              <strong>任务日志 / 导出结果</strong>
+              <span class="muted" id="sideTitle">未选择任务</span>
+            </div>
+            <pre id="logBox">点击任务查看日志；导出后结果也会显示在这里。</pre>
+          </section>
+        </section>
+      </main>
+    </div>
+  </div>
+  <div id="toast"></div>
+  <div id="jobLaunchModal" class="modal-backdrop" aria-hidden="true">
+    <div class="modal-card">
+      <div class="modal-title">开始前确认</div>
+      <div class="modal-desc">请先确认本次任务参数与资源情况。资源不足时会明确提示缺口数量。</div>
+      <div id="jobLaunchModalBody"></div>
+      <div class="modal-actions">
+        <button class="secondary" id="jobLaunchCancelBtn">取消</button>
+        <button id="jobLaunchConfirmBtn">确认开始</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    let state = {
+      jobs: [], accounts: [], stats: {}, settings: {}, settingsMeta: {}, selectedJobId: 0,
+      bucket: 'rt_at', page: 1, pageSize: 10, pollTimer: null, accountQuery: '', jobStatus: 'all', emailPool: [], smsPool: [], pendingEmailPoolProvider: null, pendingSmsProvider: null
+    };
+
+    function statusPill(status) {
+      const cls = ['pending','running','success','failed'].includes(status) ? status : 'pending';
+      return `<span class="pill ${cls}">${status || 'unknown'}</span>`;
+    }
+    function esc(v) { return String(v || '').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;'); }
+    function short(v, n=24) { const s = String(v || ''); return s ? (s.slice(0,n) + (s.length > n ? '...' : '')) : '-'; }
+
+    function showToast(text, type='success') {
+      const toast = document.getElementById('toast');
+      toast.textContent = text;
+      toast.className = `${type} show`;
+      clearTimeout(showToast.timer);
+      showToast.timer = setTimeout(() => { toast.className = ''; }, 1800);
+    }
+
+    async function copyText(text, successText='已复制') {
+      if (!text) {
+        showToast('没有可复制的内容', 'error');
+        return;
+      }
+      try {
+        if (navigator.clipboard && window.isSecureContext) {
+          await navigator.clipboard.writeText(text);
+        } else {
+          const area = document.createElement('textarea');
+          area.value = text;
+          area.style.position = 'fixed';
+          area.style.opacity = '0';
+          document.body.appendChild(area);
+          area.select();
+          document.execCommand('copy');
+          area.remove();
+        }
+        showToast(successText, 'success');
+      } catch (err) {
+        showToast(`复制失败：${err.message || err}`, 'error');
+      }
+    }
+
+    async function apiFetch(url, options) {
+      const resp = await fetch(url, options);
+      let data = {};
+      try { data = await resp.json(); } catch (_) {}
+      if (!resp.ok) {
+        throw new Error(data.error || `请求失败: ${resp.status}`);
+      }
+      if (data && data.error) {
+        throw new Error(data.error);
+      }
+      return data;
+    }
+
+    async function withButtonLoading(btn, text, fn) {
+      const old = btn.textContent;
+      btn.disabled = true;
+      btn.textContent = text;
+      try {
+        return await fn();
+      } finally {
+        btn.disabled = false;
+        btn.textContent = old;
+      }
+    }
+
+    function currentEmailPoolProvider() {
+      return state.pendingEmailPoolProvider || (state.settings || {}).email_pool_provider || 'outlook';
+    }
+
+    function updateEmailPoolImportHint() {
+      const provider = currentEmailPoolProvider();
+      const textarea = document.getElementById('emailPoolImport');
+      const hint = document.getElementById('emailPoolFormatHint');
+      if (!textarea || !hint) return;
+      if (provider === 'email_api_pool') {
+        textarea.placeholder = '邮箱池 API: 邮箱----接码API';
+        hint.textContent = '当前格式：邮箱----接码API；将写入 待注册邮箱池.txt（API 专用）';
+      } else {
+        textarea.placeholder = 'Outlook: 邮箱----密码----clientId----refreshToken';
+        hint.textContent = '当前格式：邮箱----密码----clientId----refreshToken；将导入 outlook邮箱池.txt（Outlook 专用）';
+      }
+    }
+
+    async function loadSummary() {
+      const data = await apiFetch('/api/summary');
+      state.jobs = data.jobs || [];
+      state.accounts = data.accounts || [];
+      state.stats = data.stats || {};
+      state.settings = data.settings || {};
+      state.settingsMeta = data.settings_meta || {};
+      renderStats();
+      renderJobs();
+      renderAccounts();
+      applySettingsToForm();
+      updateEmailPoolImportHint();
+    }
+
+    function renderStats() {
+      const items = [
+        ['任务总数', state.stats.jobs_total || 0], ['运行中', state.stats.jobs_running || 0],
+        ['等待中', state.stats.jobs_pending || 0], ['成功', state.stats.jobs_success || 0],
+        ['失败', state.stats.jobs_failed || 0], ['账号总数', state.stats.accounts_total || 0],
+        ['有RT+AT', state.stats.accounts_rt_at || 0], ['无RT', state.stats.accounts_no_rt || 0],
+        ['邮箱池总数', state.stats.email_pool_total || 0], ['邮箱池可用', state.stats.email_pool_available || 0],
+      ];
+      document.getElementById('stats').innerHTML = items.map(([label, value]) => `<div class="stat"><div class="label">${label}</div><div class="value">${value}</div></div>`).join('');
+    }
+
+    function applySettingsToForm() {
+      const s = state.settings || {};
+      const smspool = (s.sms_providers || {}).smspool || {};
+      const sms168 = (s.sms_providers || {})['168smsapi'] || {};
+      const proxies = s.proxies || {};
+      const dynamicProxy = proxies.dynamic || {};
+      const effectiveEmailPoolProvider = state.pendingEmailPoolProvider || s.email_pool_provider || 'outlook';
+      const effectiveSmsProvider = state.pendingSmsProvider || s.sms_provider || 'smspool';
+      document.getElementById('emailPoolProvider').value = effectiveEmailPoolProvider;
+      document.getElementById('smsProvider').value = effectiveSmsProvider;
+      document.getElementById('smspoolApiKey').value = smspool.api_key || '';
+      document.getElementById('smspoolServiceId').value = smspool.service_id || '';
+      document.getElementById('smspoolCountry').value = effectiveSmsProvider === '168smsapi' ? (sms168.country || '') : (smspool.country || '');
+      document.getElementById('proxyRegistrationHttp').value = proxies.registration_http || '';
+      document.getElementById('proxyEmailLogin').value = proxies.email_login || '';
+      document.getElementById('proxyOauthBrowser').value = proxies.oauth_browser || '';
+      document.getElementById('emailApiUseProxy').checked = Boolean(proxies.email_api_use_proxy);
+      document.getElementById('proxyStaticPool').value = (proxies.static_pool || []).join('\n');
+      document.getElementById('proxyDynamicEnabled').checked = Boolean(dynamicProxy.enabled);
+      document.getElementById('proxyDynamicApiUrl').value = dynamicProxy.api_url || '';
+      document.getElementById('proxyDynamicProtocol').value = dynamicProxy.protocol || 'socks5h';
+      document.getElementById('proxyDynamicRetryMax').value = String(dynamicProxy.retry_max || 5);
+      updateSmsProviderForm();
+    }
+
+    function updateSettingsMetaHint() {
+      const hint = document.getElementById('settingsHint');
+      if (!hint) return;
+      const provider = state.pendingSmsProvider || (state.settings || {}).sms_provider || 'smspool';
+      const meta = state.settingsMeta || {};
+      const path = meta.path || 'D:\\Desktop\\GPT协议\\runtime_config.json';
+      const exists = meta.exists ? '存在' : '不存在';
+      const mtime = meta.mtime_ns ? new Date(Number(meta.mtime_ns) / 1e6).toLocaleString('zh-CN', { hour12: false }) : '未保存';
+      const fallback = meta.legacy_fallback ? '；已检测到旧 ui_settings.json 兼容回退' : '';
+      const providerHint = provider === '168smsapi'
+        ? '当前接码商为 168smsapi。'
+        : '当前接码商为 SMSPool。';
+      hint.textContent = `${providerHint} 当前统一配置文件：${path}；状态：${exists}；最后修改：${mtime}${fallback}`;
+    }
+
+    function updateSmsProviderForm() {
+      const provider = document.getElementById('smsProvider')?.value || 'smspool';
+      const apiKeyField = document.getElementById('smspoolApiKeyField');
+      const serviceIdField = document.getElementById('smspoolServiceIdField');
+      const countryField = document.getElementById('smspoolCountryField');
+      const apiKeyInput = document.getElementById('smspoolApiKey');
+      const serviceIdInput = document.getElementById('smspoolServiceId');
+      const using168 = provider === '168smsapi';
+
+      if (apiKeyField) apiKeyField.style.display = using168 ? 'none' : '';
+      if (serviceIdField) serviceIdField.style.display = using168 ? 'none' : '';
+      if (countryField) countryField.style.display = '';
+      if (apiKeyInput) apiKeyInput.disabled = using168;
+      if (serviceIdInput) serviceIdInput.disabled = using168;
+      updateSettingsMetaHint();
+      renderSmsPool();
+    }
+
+    async function saveSettings(options = {}) {
+      const { auto = false } = options;
+      const smsProvider = document.getElementById('smsProvider').value;
+      const country = document.getElementById('smspoolCountry').value;
+      const payload = {
+        email_pool_provider: document.getElementById('emailPoolProvider').value,
+        sms_provider: smsProvider,
+        sms_providers: {
+          smspool: {
+            api_key: document.getElementById('smspoolApiKey').value,
+            service_id: document.getElementById('smspoolServiceId').value,
+            country,
+          },
+          '168smsapi': {
+            country,
+          },
+        },
+        proxies: {
+          registration_http: document.getElementById('proxyRegistrationHttp').value,
+          email_login: document.getElementById('proxyEmailLogin').value,
+          oauth_browser: document.getElementById('proxyOauthBrowser').value,
+          email_api_use_proxy: document.getElementById('emailApiUseProxy').checked,
+          static_pool: (document.getElementById('proxyStaticPool').value || '').split(/\r?\n/).map(x => x.trim()).filter(Boolean),
+          dynamic: {
+            enabled: document.getElementById('proxyDynamicEnabled').checked,
+            api_url: document.getElementById('proxyDynamicApiUrl').value,
+            protocol: document.getElementById('proxyDynamicProtocol').value,
+            retry_max: Number(document.getElementById('proxyDynamicRetryMax').value || 5),
+          },
+        },
+      };
+      const btn = document.getElementById('saveSettingsBtn');
+      await withButtonLoading(btn, auto ? '自动保存中...' : '保存中...', async () => {
+        state.pendingEmailPoolProvider = payload.email_pool_provider || 'outlook';
+        state.pendingSmsProvider = payload.sms_provider || 'smspool';
+        state.emailPool = [];
+        renderEmailPool();
+        const data = await apiFetch('/api/settings', {
+          method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload),
+        });
+        state.settings = data.settings || {};
+        state.settingsMeta = data.meta || {};
+        state.pendingEmailPoolProvider = null;
+        state.pendingSmsProvider = null;
+        applySettingsToForm();
+        document.getElementById('sideTitle').textContent = auto ? '已自动保存当前提供商' : '设置已保存';
+        document.getElementById('logBox').textContent = JSON.stringify(state.settings, null, 2);
+        if (auto) {
+          showToast('自动保存成功');
+        } else {
+          showToast('保存成功');
+        }
+
+        try { await loadEmailPool(); } catch (err) { console.warn('loadEmailPool failed', err); }
+        try { await loadSmsPool(); } catch (err) { console.warn('loadSmsPool failed', err); }
+        try { await loadSummary(); } catch (err) { console.warn('loadSummary failed', err); }
+      });
+    }
+
+    async function testProxy(mode) {
+      const endpoint = '/api/test-proxy';
+      const payload = { mode };
+      const data = await apiFetch(endpoint, {
+        method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload),
+      });
+      const extra = mode === 'static' && data.working_proxy
+        ? `\n\n可用代理：${data.working_proxy}`
+        : '';
+      if (mode === 'static') {
+        document.getElementById('lastWorkingProxy').value = data.working_proxy || '';
+      }
+      document.getElementById('sideTitle').textContent = mode === 'dynamic' ? '动态代理测试结果' : '静态代理池测试结果';
+      document.getElementById('logBox').textContent = JSON.stringify(data, null, 2) + extra;
+      activatePanel('consolePanel');
+      if (mode === 'static' && data.working_proxy) {
+        await copyText(data.working_proxy, '已复制可用代理');
+      }
+      showToast(data.message || (data.ok ? '代理测试成功' : '代理测试失败'), data.ok ? 'success' : 'error');
+    }
+
+    function currentJobs() {
+      if (state.jobStatus === 'all') return state.jobs;
+      return state.jobs.filter(job => (job.status || '') === state.jobStatus);
+    }
+
+    function renderJobs() {
+      const body = document.getElementById('jobsBody');
+      body.innerHTML = currentJobs().map(job => `
+        <tr data-job-id="${job.id}" style="cursor:pointer; ${Number(job.id) === Number(state.selectedJobId) ? 'background:#0f172a;' : ''}">
+          <td class="mono">${job.id}</td>
+          <td title="${esc(job.email || '')}">${esc(job.email || '-')}</td>
+          <td>${statusPill(job.status)}</td>
+          <td class="mono">${esc(job.account_id || '-')}</td>
+          <td title="${esc(job.error_message || '')}">${esc(short(job.error_message, 36))}</td>
+          <td class="mono">${esc(job.created_at || '-')}</td>
+          <td class="mono">${esc(job.completed_at || '-')}</td>
+        </tr>
+      `).join('');
+      for (const row of body.querySelectorAll('tr[data-job-id]')) {
+        row.addEventListener('click', () => selectJob(Number(row.dataset.jobId)));
+      }
+    }
+
+    function currentAccounts() {
+      const query = state.accountQuery.trim().toLowerCase();
+      let rows = state.accounts.filter(x => x.account_bucket === state.bucket);
+      if (!query) return rows;
+      return rows.filter(item => {
+        const hay = [
+          item.email, item.oauth_access_token, item.oauth_refresh_token,
+          item.plan_type_full, item.chatgpt_account_id, item.chatgpt_user_id
+        ].map(x => String(x || '').toLowerCase()).join('\n');
+        return hay.includes(query);
+      });
+    }
+
+    function renderAccounts() {
+      const rows = currentAccounts();
+      const totalPages = Math.max(1, Math.ceil(rows.length / state.pageSize));
+      if (state.page > totalPages) state.page = totalPages;
+      const start = (state.page - 1) * state.pageSize;
+      const pageRows = rows.slice(start, start + state.pageSize);
+      document.getElementById('accountsBody').innerHTML = pageRows.map(item => `
+        <tr>
+          <td title="${esc(item.email)}">${esc(item.email)}</td>
+          <td class="mono" title="${esc(item.oauth_access_token)}">${esc(short(item.oauth_access_token, 22))}</td>
+          <td class="mono" title="${esc(item.oauth_refresh_token)}">${esc(short(item.oauth_refresh_token, 22))}</td>
+          <td>${esc(item.plan_type_full || '-')}</td>
+          <td class="mono">${esc(short(item.chatgpt_account_id, 18))}</td>
+          <td class="mono">${esc(item.updated_at || item.created_at || '-')}</td>
+          <td>
+            <div class="inline-actions">
+              <button class="copy-btn" data-copy="email" data-value="${esc(item.email || '')}">邮箱</button>
+              <button class="copy-btn" data-copy="at" data-value="${esc(item.oauth_access_token || '')}">AT</button>
+              <button class="copy-btn" data-copy="rt" data-value="${esc(item.oauth_refresh_token || '')}">RT</button>
+              <button class="copy-btn" data-copy="id" data-value="${esc(item.chatgpt_account_id || '')}">账号ID</button>
+            </div>
+          </td>
+        </tr>
+      `).join('');
+      document.getElementById('pageInfo').textContent = `第 ${state.page} / ${totalPages} 页，共 ${rows.length} 条`;
+      document.getElementById('prevPageBtn').disabled = state.page <= 1;
+      document.getElementById('nextPageBtn').disabled = state.page >= totalPages;
+      for (const btn of document.querySelectorAll('button[data-copy]')) {
+        btn.addEventListener('click', () => copyText(btn.dataset.value, `已复制${btn.dataset.copy.toUpperCase()}`));
+      }
+    }
+
+    function renderEmailPool() {
+      const body = document.getElementById('emailPoolBody');
+      if (!body) return;
+      const provider = currentEmailPoolProvider();
+      body.innerHTML = state.emailPool.map(item => {
+        const status = item.status || item.provider || '-';
+        const detail = provider === 'email_api_pool'
+          ? (item.latest_otp_api || '-')
+          : (item.copy_line || item.client_id || '-');
+        const actions = provider === 'email_api_pool'
+          ? `<button class="copy-btn" data-delete-email="${esc(item.email || '')}">删除</button>`
+          : '';
+        return `
+          <tr>
+            <td title="${esc(item.email || '')}">${esc(item.email || '-')}</td>
+            <td>${esc(status)}</td>
+            <td class="mono" title="${esc(detail)}">${esc(short(detail, 72))}</td>
+            <td><div class="inline-actions">${actions}</div></td>
+          </tr>
+        `;
+      }).join('');
+      for (const btn of body.querySelectorAll('button[data-delete-email]')) {
+        btn.addEventListener('click', async () => {
+          const email = btn.dataset.deleteEmail || '';
+          const confirmed = window.confirm(`确定删除邮箱 ${email} 吗？`);
+          if (!confirmed) return;
+          const data = await apiFetch('/api/email-pool/delete', {
+            method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ email }),
+          });
+          state.emailPool = data.items || [];
+          renderEmailPool();
+          showToast('邮箱已删除');
+        });
+      }
+      const hint = document.getElementById('emailPoolHint');
+      if (hint) hint.textContent = `当前 provider: ${provider}，共 ${state.emailPool.length} 条${provider === 'email_api_pool' ? '（文件：待注册邮箱池.txt）' : '（文件：outlook邮箱池.txt）'}`;
+    }
+
+    async function loadEmailPool() {
+      const data = await apiFetch('/api/email-pool');
+      state.emailPool = data.items || [];
+      state.pendingEmailPoolProvider = null;
+      if (data.summary) {
+        state.stats = {
+          ...state.stats,
+          email_pool_total: Number(data.summary.total || 0),
+          email_pool_available: Number(data.summary.available || 0),
+        };
+        renderStats();
+      }
+      renderEmailPool();
+    }
+
+    function renderSmsPool() {
+      const body = document.getElementById('smsPoolBody');
+      const hint = document.getElementById('smsPoolHint');
+      if (!body || !hint) return;
+      const provider = document.getElementById('smsProvider')?.value || (state.settings || {}).sms_provider || 'smspool';
+      if (provider !== '168smsapi') {
+        body.innerHTML = '';
+        hint.textContent = '当前接码商不是 168smsapi';
+        return;
+      }
+      body.innerHTML = state.smsPool.map((item, index) => `
+        <tr>
+          <td class="mono">${esc(item.expire_at || '-')}</td>
+          <td class="mono">${esc(item.phone_number || '-')}</td>
+          <td><input type="number" min="0" value="${esc(String(item.bind_success_count ?? 0))}" data-sms-count-index="${index}" style="min-height:32px; max-width:100px;"></td>
+          <td>${esc(item.status || '-')}</td>
+          <td class="mono" title="${esc(item.sms_api_url || '')}">${esc(short(item.sms_api_url || '-', 72))}</td>
+          <td>
+            <div class="inline-actions">
+              <button class="copy-btn" data-copy="sms-phone" data-value="${esc(item.phone_number || '')}">手机号</button>
+              <button class="copy-btn" data-copy="sms-api" data-value="${esc(item.sms_api_url || '')}">API</button>
+              <button class="copy-btn" data-save-sms-count="${index}">保存次数</button>
+            </div>
+          </td>
+        </tr>
+      `).join('');
+      for (const btn of body.querySelectorAll('button[data-copy]')) {
+        btn.addEventListener('click', () => copyText(btn.dataset.value, btn.dataset.copy === 'sms-phone' ? '已复制手机号' : '已复制API'));
+      }
+      for (const btn of body.querySelectorAll('button[data-save-sms-count]')) {
+        btn.addEventListener('click', async () => {
+          const index = Number(btn.dataset.saveSmsCount);
+          const item = state.smsPool[index];
+          const input = body.querySelector(`input[data-sms-count-index="${index}"]`);
+          const bind_success_count = Number(input?.value || 0);
+          if (bind_success_count >= 3) {
+            const confirmed = window.confirm(`当前成功次数将设置为 ${bind_success_count}，这会把该号码标记为 exhausted。确定继续吗？`);
+            if (!confirmed) return;
+          }
+          const data = await apiFetch('/api/sms-pool/update', {
+            method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({
+              phone_number: item.phone_number,
+              sms_api_url: item.sms_api_url,
+              bind_success_count,
+            }),
+          });
+          state.smsPool = data.items || [];
+          renderSmsPool();
+          showToast('成功次数已更新');
+        });
+      }
+      hint.textContent = `当前 provider: ${provider}，共 ${state.smsPool.length} 条（文件：168smsapi号码池.txt）`;
+    }
+
+    async function loadSmsPool() {
+      const data = await apiFetch('/api/sms-pool');
+      state.smsPool = data.items || [];
+      renderSmsPool();
+    }
+
+    async function importSmsPool() {
+      const text = document.getElementById('smsPoolImport').value || '';
+      const provider = document.getElementById('smsProvider')?.value || state.pendingSmsProvider || (state.settings || {}).sms_provider || 'smspool';
+      const btn = document.getElementById('importSmsPoolBtn');
+      await withButtonLoading(btn, '导入中...', async () => {
+        const data = await apiFetch('/api/sms-pool/import', {
+          method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ text, sms_provider: provider }),
+        });
+        state.smsPool = data.items || [];
+        renderSmsPool();
+        document.getElementById('smsPoolImport').value = '';
+        showToast(`号码池导入完成：新增 ${data.inserted || 0}，跳过 ${data.skipped || 0}`);
+      });
+    }
+
+    async function importEmailPool() {
+      const text = document.getElementById('emailPoolImport').value || '';
+      const btn = document.getElementById('importEmailPoolBtn');
+      await withButtonLoading(btn, '导入中...', async () => {
+        const data = await apiFetch('/api/email-pool/import', {
+          method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ text }),
+        });
+        state.emailPool = data.items || [];
+        renderEmailPool();
+        document.getElementById('emailPoolImport').value = '';
+        showToast(`导入完成：新增 ${data.inserted || 0}，跳过 ${data.skipped || 0}`);
+      });
+    }
+
+    async function selectJob(jobId) {
+      state.selectedJobId = jobId;
+      document.getElementById('sideTitle').textContent = `任务 #${jobId}`;
+      renderJobs();
+      await loadLog();
+      activatePanel('consolePanel');
+    }
+
+    function exportCurrentLog() {
+      const text = document.getElementById('logBox').textContent || '';
+      if (!text.trim()) {
+        showToast('没有可导出的日志', 'error');
+        return;
+      }
+      const blob = new Blob([text], { type: 'text/plain;charset=utf-8' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = `job-log-${state.selectedJobId || 'current'}.txt`;
+      a.click();
+      URL.revokeObjectURL(a.href);
+      showToast('日志已导出');
+    }
+
+    function scrollLogToBottom() {
+      const box = document.getElementById('logBox');
+      box.scrollTop = box.scrollHeight;
+    }
+
+    async function loadLog() {
+      if (!state.selectedJobId) return;
+      const data = await apiFetch(`/api/job-log?id=${state.selectedJobId}`);
+      document.getElementById('logBox').textContent = data.log || '暂无日志';
+      scrollLogToBottom();
+    }
+
+    function showJobLaunchModal(context) {
+      const modal = document.getElementById('jobLaunchModal');
+      const body = document.getElementById('jobLaunchModalBody');
+      const confirmBtn = document.getElementById('jobLaunchConfirmBtn');
+      const cancelBtn = document.getElementById('jobLaunchCancelBtn');
+      const smsAvailableText = context.sms_available == null ? '不校验' : String(context.sms_available);
+      const alerts = [];
+      if (context.email_shortage > 0) alerts.push(`邮箱数量不足，还需要增加 ${context.email_shortage} 个邮箱。`);
+      if (context.sms_shortage > 0) alerts.push(`手机号数量不足，还需要增加 ${context.sms_shortage} 个手机号。`);
+      body.innerHTML = `
+        <div class="modal-grid">
+          <div class="modal-item"><div class="k">任务数量</div><div class="v">${esc(String(context.count))}</div></div>
+          <div class="modal-item"><div class="k">并发数</div><div class="v">${esc(String(context.workers))}</div></div>
+          <div class="modal-item"><div class="k">Debug 模式</div><div class="v">${context.debug ? '开启' : '关闭'}</div></div>
+          <div class="modal-item"><div class="k">邮箱提供商</div><div class="v">${esc(context.email_provider)}</div></div>
+          <div class="modal-item"><div class="k">手机接码商</div><div class="v">${esc(context.sms_provider)}</div></div>
+          <div class="modal-item"><div class="k">邮箱可用数量</div><div class="v">${esc(String(context.email_available))}</div></div>
+          <div class="modal-item"><div class="k">手机号可用数量</div><div class="v">${esc(smsAvailableText)}</div></div>
+          <div class="modal-item"><div class="k">代理配置</div><div class="v mono">${esc(JSON.stringify(context.proxies || {}, null, 2))}</div></div>
+        </div>
+        ${alerts.length ? `<div class="modal-alert error">${alerts.map(x => esc(x)).join('<br>')}</div>` : '<div class="modal-alert">资源检查通过，可以开始任务。</div>'}
+      `;
+      modal.classList.add('show');
+      modal.setAttribute('aria-hidden', 'false');
+      confirmBtn.disabled = !context.can_start;
+      return new Promise((resolve) => {
+        const cleanup = () => {
+          modal.classList.remove('show');
+          modal.setAttribute('aria-hidden', 'true');
+          confirmBtn.onclick = null;
+          cancelBtn.onclick = null;
+          modal.onclick = null;
+        };
+        confirmBtn.onclick = () => { cleanup(); resolve(true); };
+        cancelBtn.onclick = () => { cleanup(); resolve(false); };
+        modal.onclick = (e) => {
+          if (e.target === modal) {
+            cleanup();
+            resolve(false);
+          }
+        };
+      });
+    }
+
+    async function createJobs() {
+      const count = Number(document.getElementById('jobCount').value || 1);
+      const workers = Number(document.getElementById('workerCount').value || 1);
+      const debug = Boolean(document.getElementById('debugMode')?.checked);
+      const context = await apiFetch(`/api/job-launch-context?count=${encodeURIComponent(count)}&workers=${encodeURIComponent(workers)}&debug=${debug ? '1' : '0'}`);
+      const confirmed = await showJobLaunchModal(context);
+      if (!confirmed) return;
+      if (!context.can_start) {
+        showToast('资源不足，已取消开始任务', 'error');
+        return;
+      }
+      const btn = document.getElementById('createJobsBtn');
+      await withButtonLoading(btn, '创建中...', async () => {
+        const data = await apiFetch('/api/jobs', {
+          method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ count, workers, debug }),
+        });
+        await loadSummary();
+        const first = (data.jobs || [])[0];
+        if (first && first.id) await selectJob(first.id);
+        showToast(`已创建 ${Array.isArray(data.jobs) ? data.jobs.length : 0} 个任务`);
+      });
+    }
+
+    async function exportCurrent() {
+      const exportType = document.getElementById('exportType').value;
+      const template = document.getElementById('customTemplate').value;
+      const btn = document.getElementById('exportBtn');
+      await withButtonLoading(btn, '导出中...', async () => {
+        const data = await apiFetch('/api/export', {
+          method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ bucket: state.bucket, export_type: exportType, template }),
+        });
+        const text = typeof data.data === 'string' ? data.data : JSON.stringify(data.data, null, 2);
+        document.getElementById('sideTitle').textContent = `导出结果 (${state.bucket}/${exportType})`;
+        document.getElementById('logBox').textContent = text;
+        const ext = exportType === 'custom' ? 'txt' : 'json';
+        const mime = exportType === 'custom' ? 'text/plain;charset=utf-8' : 'application/json;charset=utf-8';
+        const blob = new Blob([text], { type: mime });
+        const a = document.createElement('a');
+        a.href = URL.createObjectURL(blob);
+        a.download = `export-${state.bucket}-${exportType}.${ext}`;
+        a.click();
+        URL.revokeObjectURL(a.href);
+        activatePanel('consolePanel');
+        showToast('导出完成');
+      });
+    }
+
+    function showSettingsSummary() {
+      const meta = state.settingsMeta || {};
+      const settings = state.settings || {};
+      const smspool = (settings.sms_providers || {}).smspool || {};
+      const sms168 = (settings.sms_providers || {})['168smsapi'] || {};
+      const summary = {
+        config_file: {
+          path: meta.path || 'D:\\Desktop\\GPT协议\\runtime_config.json',
+          exists: Boolean(meta.exists),
+          last_modified: meta.mtime_ns ? new Date(Number(meta.mtime_ns) / 1e6).toLocaleString('zh-CN', { hour12: false }) : '未保存',
+        },
+        providers: {
+          email_pool_provider: settings.email_pool_provider || document.getElementById('emailPoolProvider').value,
+          sms_provider: settings.sms_provider || document.getElementById('smsProvider').value,
+        },
+        sms_providers: {
+          smspool: {
+            api_key_set: Boolean(smspool.api_key),
+            service_id: smspool.service_id || '',
+            service_name: smspool.service_name || '',
+            country: smspool.country || '',
+          },
+          '168smsapi': {
+            country: sms168.country || '',
+          },
+        },
+        proxies: {
+          registration_http: settings.proxies?.registration_http || '',
+          email_login: settings.proxies?.email_login || '',
+          oauth_browser: settings.proxies?.oauth_browser || '',
+          static_pool: settings.proxies?.static_pool || [],
+          dynamic: {
+            enabled: Boolean(settings.proxies?.dynamic?.enabled),
+            api_url: settings.proxies?.dynamic?.api_url || '',
+            protocol: settings.proxies?.dynamic?.protocol || 'socks5h',
+            retry_max: Number(settings.proxies?.dynamic?.retry_max || 5),
+          },
+        },
+      };
+      document.getElementById('sideTitle').textContent = '统一配置摘要';
+      document.getElementById('logBox').textContent = JSON.stringify(summary, null, 2);
+      activatePanel('consolePanel');
+      showToast('已显示统一配置摘要');
+    }
+
+    function isPollingPausedPanel(panelId) {
+      return ['settingsPanel', 'emailPoolPanel', 'smsPoolPanel'].includes(panelId);
+    }
+
+    function currentActivePanelId() {
+      return document.querySelector('.panel.active')?.id || 'dashboardPanel';
+    }
+
+    function activatePanel(panelId) {
+      document.querySelectorAll('.panel').forEach(el => el.classList.toggle('active', el.id === panelId));
+      document.querySelectorAll('.nav-btn').forEach(el => el.classList.toggle('active', el.dataset.panel === panelId));
+      if (!isPollingPausedPanel(panelId)) {
+        loadSummary().then(() => Promise.all([loadEmailPool(), loadSmsPool()])).catch(() => {});
+      }
+    }
+
+    function bindEvents() {
+      document.getElementById('refreshBtn').addEventListener('click', async () => {
+        try {
+          await loadSummary();
+          await loadLog();
+          showToast('已刷新');
+        } catch (err) {
+          showToast(err.message || String(err), 'error');
+        }
+      });
+      document.getElementById('createJobsBtn').addEventListener('click', () => createJobs().catch(err => showToast(err.message || String(err), 'error')));
+      document.getElementById('saveSettingsBtn').addEventListener('click', () => saveSettings().catch(err => {
+        state.pendingEmailPoolProvider = null;
+        state.pendingSmsProvider = null;
+        showToast(err.message || String(err), 'error');
+      }));
+      document.getElementById('testStaticProxyBtn').addEventListener('click', () => testProxy('static').catch(err => showToast(err.message || String(err), 'error')));
+      document.getElementById('testDynamicProxyBtn').addEventListener('click', () => testProxy('dynamic').catch(err => showToast(err.message || String(err), 'error')));
+      document.getElementById('smsProvider').addEventListener('change', async (e) => {
+        state.pendingSmsProvider = e.target.value || 'smspool';
+        applySettingsToForm();
+        try {
+          await saveSettings({ auto: true });
+        } catch (err) {
+          state.pendingSmsProvider = null;
+          showToast(err.message || String(err), 'error');
+        }
+      });
+      document.getElementById('emailPoolProvider').addEventListener('change', async (e) => {
+        state.pendingEmailPoolProvider = e.target.value || 'outlook';
+        state.emailPool = [];
+        updateEmailPoolImportHint();
+        renderEmailPool();
+        try {
+          await saveSettings({ auto: true });
+        } catch (err) {
+          state.pendingEmailPoolProvider = null;
+          showToast(err.message || String(err), 'error');
+        }
+      });
+      document.getElementById('testSettingsBtn').addEventListener('click', showSettingsSummary);
+      document.getElementById('refreshEmailPoolBtn').addEventListener('click', () => loadEmailPool().then(() => showToast('邮箱池已刷新')).catch(err => showToast(err.message || String(err), 'error')));
+      document.getElementById('importEmailPoolBtn').addEventListener('click', () => importEmailPool().catch(err => showToast(err.message || String(err), 'error')));
+      document.getElementById('refreshSmsPoolBtn').addEventListener('click', () => loadSmsPool().then(() => showToast('号码池已刷新')).catch(err => showToast(err.message || String(err), 'error')));
+      document.getElementById('importSmsPoolBtn').addEventListener('click', () => importSmsPool().catch(err => showToast(err.message || String(err), 'error')));
+      document.getElementById('prevPageBtn').addEventListener('click', () => { state.page -= 1; renderAccounts(); });
+      document.getElementById('nextPageBtn').addEventListener('click', () => { state.page += 1; renderAccounts(); });
+      document.getElementById('exportBtn').addEventListener('click', () => exportCurrent().catch(err => showToast(err.message || String(err), 'error')));
+      document.getElementById('exportType').addEventListener('change', (e) => {
+        document.getElementById('customTemplateWrap').style.display = e.target.value === 'custom' ? 'block' : 'none';
+      });
+      document.getElementById('accountSearch').addEventListener('input', (e) => {
+        state.accountQuery = e.target.value || '';
+        state.page = 1;
+        renderAccounts();
+      });
+      document.getElementById('jobStatusFilter').addEventListener('change', (e) => {
+        state.jobStatus = e.target.value || 'all';
+        renderJobs();
+      });
+      document.getElementById('copyLogBtn').addEventListener('click', () => copyText(document.getElementById('logBox').textContent || '', '已复制当前日志'));
+      document.getElementById('exportLogBtn').addEventListener('click', exportCurrentLog);
+      document.getElementById('scrollLogBtn').addEventListener('click', scrollLogToBottom);
+      for (const btn of document.querySelectorAll('.tab')) {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('.tab').forEach(x => x.classList.remove('active'));
+          btn.classList.add('active');
+          state.bucket = btn.dataset.bucket;
+          state.page = 1;
+          renderAccounts();
+        });
+      }
+      for (const btn of document.querySelectorAll('.nav-btn')) {
+        btn.addEventListener('click', () => activatePanel(btn.dataset.panel));
+      }
+    }
+
+    function startPolling() {
+      if (state.pollTimer) clearInterval(state.pollTimer);
+      state.pollTimer = setInterval(async () => {
+        try {
+          if (isPollingPausedPanel(currentActivePanelId())) return;
+          await loadSummary();
+          await loadLog();
+        } catch (_) {}
+      }, 3000);
+    }
+
+    bindEvents();
+    loadSummary()
+      .then(() => Promise.all([loadEmailPool(), loadSmsPool()]))
+      .catch(err => showToast(err.message || String(err), 'error'));
+    startPolling();
+  </script>
+</body>
+</html>
+
+
